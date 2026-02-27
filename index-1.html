@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador Fake</title>
+</head>
+<body style="background:#111;color:white;text-align:center;font-family:Arial">
+
+<h1>🦠 Simulador de Vírus (FAKE)</h1>
+<p>Isso é apenas uma simulação.</p>
+
+<button onclick="ativar()">Ativar</button>
+<button onclick="desativar()">Desativar</button>
+
+<script>
+let intervalo;
+
+async function ativar() {
+    if (Notification.permission !== "granted") {
+        await Notification.requestPermission();
+    }
+
+    if (Notification.permission === "granted") {
+        intervalo = setInterval(enviarNotificacao, 5000);
+        alert("Simulação ativada!");
+    }
+}
+
+function desativar() {
+    clearInterval(intervalo);
+    alert("Simulação desativada!");
+}
+
+function enviarNotificacao() {
+    navigator.serviceWorker.getRegistration().then(reg => {
+        if (reg) {
+            reg.showNotification("⚠️ Sistema comprometido!", {
+                body: "Clique para resolver o problema!",
+                icon: "https://cdn-icons-png.flaticon.com/512/564/564619.png",
+                data: {
+                    url: window.location.href
+                }
+            });
+        }
+    });
+}
+
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+}
+</script>
+
+</body>
+</html>
